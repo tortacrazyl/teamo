@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz San Valentín 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', cursive;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background: radial-gradient(circle at bottom, #0b0b2a, #000);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+/* Fondo estrellas */
+.stars{
+  position:fixed;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  z-index:-1;
+}
+
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:0.2;}
+  to{opacity:1;}
+}
+
+/* Corazones flotando */
+.heart{
+  position:fixed;
+  font-size:20px;
+  animation: floatUp linear infinite;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  from{
+    transform: translateY(100vh) scale(0.5);
+    opacity:0;
+  }
+  to{
+    transform: translateY(-10vh) scale(1.2);
+    opacity:1;
+  }
+}
+
+.container{
+  animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.8);}
+  to{opacity:1; transform:scale(1);}
+}
+
+h1{
+  font-size:3rem;
+  color:#ff4da6;
+  text-shadow:0 0 15px #ff4da6;
+}
+
+p{
+  margin-top:15px;
+  font-size:1.6rem;
+}
+
+.rose{
+  font-size:3rem;
+  margin-top:30px;
+  cursor:pointer;
+  transition:transform .3s;
+}
+
+.rose:hover{
+  transform:scale(1.3) rotate(5deg);
+}
+
+/* Video oculto */
+.video-container{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  animation: fadeIn 1s;
+}
+
+video{
+  max-width:90%;
+  max-height:90%;
+  border-radius:15px;
+  box-shadow:0 0 25px pink;
+}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+  <h1>💖 Feliz Primer San Valentín 💖</h1>
+  <p>Te amo ❤️</p>
+  <div class="rose" onclick="mostrarVideo()">🌹</div>
+</div>
+
+<div class="video-container" id="videoBox">
+  <video id="videoPlayer" controls playsinline>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- Música -->
+<audio id="musica" src="musica.mp3"></audio>
+
+<script>
+// Crear estrellas
+const starContainer = document.getElementById("stars");
+for(let i=0;i<120;i++){
+  const s = document.createElement("div");
+  s.className="star";
+  s.style.top=Math.random()*100+"%";
+  s.style.left=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*2+"s";
+  starContainer.appendChild(s);
+}
+
+// Corazones flotando
+setInterval(()=>{
+  const heart = document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration = (5 + Math.random()*5)+"s";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),8000);
+},400);
+
+// Música desde 2:15 a 2:34
+const audio = document.getElementById("musica");
+
+window.addEventListener("click", () => {
+  audio.currentTime = 135;
+  audio.play();
+  setTimeout(()=>audio.pause(), 19000);
+}, { once: true });
+
+// Mostrar video
+function mostrarVideo(){
+  const box = document.getElementById("videoBox");
+  const video = document.getElementById("videoPlayer");
+  box.style.display="flex";
+  video.currentTime = 0;
+  video.play();
+}
+</script>
+
+</body>
+</html>
